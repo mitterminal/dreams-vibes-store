@@ -911,6 +911,33 @@ textarea.form-control {
   background: var(--bg);
 }
 
+.dm-order-preview {
+  width: 100%;
+  min-height: 150px;
+  margin: 14px 0 16px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text);
+  resize: vertical;
+}
+
+.dm-order-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-order-hint {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -980,15 +1007,50 @@ textarea.form-control {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .announcement {
+    font-size: 0.76rem;
+    padding: 8px 12px;
+  }
+
+  .header-inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 0.98rem;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .bag-btn {
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    padding: 16px 24px;
+    padding: 16px;
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
@@ -1000,6 +1062,61 @@ textarea.form-control {
 
   .mobile-menu-btn {
     display: grid;
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero {
+    padding: 24px 0 40px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.95rem, 7vw, 2.6rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-stats {
+    gap: 16px 24px;
+    padding-top: 16px;
+  }
+
+  .hero-photo-card {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .hero-photo-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-header {
+    margin-bottom: 22px;
+    gap: 14px;
+  }
+
+  .product-body {
+    padding: 16px 18px 18px;
+  }
+
+  .size-row {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .product-actions {
@@ -1007,6 +1124,43 @@ textarea.form-control {
   }
 
   .steps-band {
-    padding: 26px;
+    padding: 24px 18px;
+  }
+
+  .step-card,
+  .feature-card,
+  .card-panel {
+    padding: 20px 18px;
+  }
+
+  .drawer {
+    padding: 18px 16px;
+  }
+
+  .modal {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions .btn-outline {
+    display: none;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .filter-bar {
+    width: 100%;
+  }
+
+  .filter-pill {
+    padding: 7px 13px;
+    font-size: 0.82rem;
   }
 }
