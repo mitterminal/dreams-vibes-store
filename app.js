@@ -64,29 +64,34 @@ function showToast(message) {
   }, 3200);
 }
 
-async function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to textarea copy fallback
+function orderSingleViaDM() {
+  window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
+}
+
+function orderBagViaDM() {
+  if (bag.length === 0) {
+    showToast("Add at least one item to your bag first.");
+    return;
+  }
+  window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
+}
+
+function setupContactForm() {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+
+    if (!name || !message) {
+      showToast("Please fill in your name and message.");
+      return;
     }
-  }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
+
+    window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
+  });
 }
 
 function getSelectedSize(productId) {
@@ -225,77 +230,7 @@ function closeSizeGuide() {
   if (modal) modal.classList.remove("open");
 }
 
-function openDmOrderModal(message) {
-  const modal = document.getElementById("dmOrderModal");
-  const textarea = document.getElementById("dmOrderTextarea");
-  if (!modal || !textarea) {
-    window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
-    return;
-  }
-  textarea.value = message;
-  closeDrawer();
-  modal.classList.add("open");
-  copyText(message).then((copied) => {
-    if (copied) {
-      showToast("Order message copied! Tap Open Instagram DM & paste.");
-    }
-  });
-}
 
-function closeDmOrderModal() {
-  const modal = document.getElementById("dmOrderModal");
-  if (modal) modal.classList.remove("open");
-}
-
-function orderSingleViaDM(productId) {
-  const product = PRODUCTS.find((p) => p.id === productId);
-  if (!product) return;
-  const size = getSelectedSize(productId);
-  const message = `Hey @${STORE_IG_HANDLE}! I want to buy:\n• ${product.name} (Size: ${size}) — ₹${product.price.toLocaleString("en-IN")}\n\nPlease share payment & delivery details.`;
-  openDmOrderModal(message);
-}
-
-function orderBagViaDM() {
-  if (bag.length === 0) {
-    showToast("Add at least one item to your bag first.");
-    return;
-  }
-  const total = bag.reduce((sum, item) => sum + item.price, 0);
-  const lines = bag
-    .map(
-      (item, i) =>
-        `${i + 1}. ${item.name} (Size: ${item.size}) — ₹${item.price.toLocaleString("en-IN")}`
-    )
-    .join("\n");
-  const message = `Hey @${STORE_IG_HANDLE}! I want to buy these items from my bag:\n${lines}\n\nTotal: ₹${total.toLocaleString("en-IN")}\nPlease confirm availability & shipping details.`;
-  openDmOrderModal(message);
-}
-
-function setupContactForm() {
-  const form = document.getElementById("contactForm");
-  if (!form) return;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const name = document.getElementById("contactName").value.trim();
-    const topic = document.getElementById("contactTopic").value;
-    const message = document.getElementById("contactMessage").value.trim();
-
-    if (!name || !message) {
-      showToast("Please fill in your name and message.");
-      return;
-    }
-
-    const dmText = `Hey @${STORE_IG_HANDLE}!\nName: ${name}\nTopic: ${topic}\n\n${message}`;
-    const copied = await copyText(dmText);
-    showToast(
-      copied
-        ? "Message copied! Paste it in Instagram DM."
-        : "Opening @dreams_vibes_store on Instagram..."
-    );
-    window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
-  });
-}
 
 document.addEventListener("click", (e) => {
   const sizeBtn = e.target.closest(".size-pill");
@@ -368,10 +303,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const bagOrderDmBtn = document.getElementById("bagOrderDmBtn");
   const closeSizeGuideBtn = document.getElementById("closeSizeGuideBtn");
   const sizeGuideModal = document.getElementById("sizeGuideModal");
-  const closeDmOrderBtn = document.getElementById("closeDmOrderBtn");
-  const dmOrderModal = document.getElementById("dmOrderModal");
-  const dmCopyOpenBtn = document.getElementById("dmCopyOpenBtn");
-  const dmCopyOnlyBtn = document.getElementById("dmCopyOnlyBtn");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const navLinks = document.getElementById("navLinks");
 
@@ -389,30 +320,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (sizeGuideModal) {
     sizeGuideModal.addEventListener("click", (e) => {
       if (e.target === sizeGuideModal) closeSizeGuide();
-    });
-  }
-
-  if (closeDmOrderBtn) closeDmOrderBtn.addEventListener("click", closeDmOrderModal);
-  if (dmOrderModal) {
-    dmOrderModal.addEventListener("click", (e) => {
-      if (e.target === dmOrderModal) closeDmOrderModal();
-    });
-  }
-  if (dmCopyOpenBtn) {
-    dmCopyOpenBtn.addEventListener("click", async () => {
-      const textarea = document.getElementById("dmOrderTextarea");
-      const text = textarea ? textarea.value : "";
-      await copyText(text);
-      showToast("Order copied! Paste it in @dreams_vibes_store DM.");
-      window.open(STORE_IG_DM_URL, "_blank", "noopener,noreferrer");
-    });
-  }
-  if (dmCopyOnlyBtn) {
-    dmCopyOnlyBtn.addEventListener("click", async () => {
-      const textarea = document.getElementById("dmOrderTextarea");
-      const text = textarea ? textarea.value : "";
-      const copied = await copyText(text);
-      showToast(copied ? "Order message copied!" : "Select & copy the text above.");
     });
   }
 

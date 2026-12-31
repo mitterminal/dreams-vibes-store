@@ -342,39 +342,6 @@
       </div>
     </div>
 
-    <!-- Instagram DM Order Prompt Modal -->
-    <div class="modal-backdrop" id="dmOrderModal" aria-hidden="true">
-      <div class="modal" role="dialog" aria-label="Your Instagram Order Prompt">
-        <div class="drawer-header" style="border:none; padding-bottom: 4px;">
-          <h2>Ready to Order on IG DM</h2>
-          <button type="button" class="icon-close" id="closeDmOrderBtn" aria-label="Close order prompt">
-            ✕
-          </button>
-        </div>
-        <p style="margin:0; color: var(--text-muted); font-size:0.9rem;">
-          Here is your order summary from your bag. Copy &amp; paste it in
-          <strong>@dreams_vibes_store</strong> DM:
-        </p>
-        <textarea
-          id="dmOrderTextarea"
-          class="dm-order-preview"
-          aria-label="Order message to send on Instagram DM"
-        ></textarea>
-        <div class="dm-order-actions">
-          <button type="button" class="btn btn-accent" id="dmCopyOpenBtn">
-            Copy Order &amp; Open Instagram DM
-          </button>
-          <button type="button" class="btn btn-outline" id="dmCopyOnlyBtn">
-            Copy Message Only
-          </button>
-        </div>
-        <p class="dm-order-hint">
-          Tip: Instagram doesn’t allow websites to auto-fill DMs, so tapping
-          above copies your exact cart items so you can paste &amp; send in 1 tap.
-        </p>
-      </div>
-    </div>
-
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="app.js"></script>
