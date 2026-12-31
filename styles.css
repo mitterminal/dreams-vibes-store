@@ -776,6 +776,9 @@ textarea.form-control {
 .drawer {
   width: min(420px, 100%);
   height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
   background: var(--bg-elevated);
   display: flex;
   flex-direction: column;
@@ -784,6 +787,7 @@ textarea.form-control {
 }
 
 .drawer-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -809,8 +813,10 @@ textarea.form-control {
 }
 
 .bag-items {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 18px 0;
   display: flex;
   flex-direction: column;
@@ -853,8 +859,10 @@ textarea.form-control {
 }
 
 .drawer-footer {
+  flex-shrink: 0;
   border-top: 1px solid var(--border);
   padding-top: 16px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   display: flex;
   flex-direction: column;
   gap: 10px;
