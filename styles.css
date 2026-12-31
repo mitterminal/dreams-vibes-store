@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -39,6 +41,8 @@ body {
   color: var(--text);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img {
@@ -952,6 +956,8 @@ textarea.form-control {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
+  max-width: calc(100vw - 32px);
+  text-align: center;
   background: var(--bg-dark);
   color: var(--text-on-dark);
   padding: 12px 20px;
@@ -1000,17 +1006,19 @@ textarea.form-control {
 /* Responsive */
 @media (max-width: 920px) {
   .hero-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .contact-grid,
   .steps-grid,
-  .features-grid {
-    grid-template-columns: 1fr;
+  .features-grid,
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .product-grid {
-    grid-template-columns: 1fr;
+  .hero-grid > *,
+  .contact-grid > *,
+  .steps-grid > *,
+  .features-grid > *,
+  .product-grid > * {
+    min-width: 0;
   }
 }
 
@@ -1075,11 +1083,11 @@ textarea.form-control {
   }
 
   .hero {
-    padding: 24px 0 40px;
+    padding: 20px 0 28px;
   }
 
   .hero-grid {
-    gap: 24px;
+    gap: 20px;
   }
 
   .hero-title {
@@ -1110,12 +1118,16 @@ textarea.form-control {
   }
 
   .section {
-    padding: 40px 0;
+    padding: 28px 0;
   }
 
   .section-header {
-    margin-bottom: 22px;
-    gap: 14px;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .product-grid {
+    gap: 18px;
   }
 
   .product-body {
@@ -1132,7 +1144,21 @@ textarea.form-control {
   }
 
   .steps-band {
-    padding: 24px 18px;
+    padding: 20px 16px;
+  }
+
+  .steps-grid {
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .features-grid {
+    gap: 14px;
+  }
+
+  .site-footer {
+    margin-top: 16px;
+    padding: 24px 0;
   }
 
   .step-card,
