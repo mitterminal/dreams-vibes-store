@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us — Dreams Vibes Store</title>
+    <meta
+      name="description"
+      content="Contact Dreams Vibes Store & GaribBoi via Instagram DM @dreams_vibes_store for orders, sizing, and support."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      Need sizing help or want to place an order? •
+      <a
+        href="https://ig.me/m/dreams_vibes_store"
+        target="_blank"
+        rel="noopener noreferrer"
+        >DM @dreams_vibes_store</a
+      >
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">DV</span>
+          <span>Dreams Vibes Store</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#hoodies">Hoodies</a>
+          <a href="index.html#how-to-order">How to Order</a>
+          <a href="contact.html" class="active">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://ig.me/m/dreams_vibes_store"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-sm"
+          >
+            IG DM
+          </a>
+          <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+            <span>Bag</span>
+            <span class="bag-count" id="bagCount">0</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-hero">
+        <div class="container">
+          <div class="section-kicker">Get in Touch</div>
+          <h1 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 10px;">
+            Contact Dreams Vibes Store
+          </h1>
+          <p class="hero-subtitle" style="margin-bottom: 0;">
+            Send a message directly to GaribBoi’s store on Instagram for quick
+            order updates, sizing help, or bulk inquiries.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container contact-grid">
+          <!-- Instagram DM Message Builder -->
+          <div class="card-panel">
+            <h2 style="font-family: var(--font-display); margin: 0 0 6px;">
+              Message Us on Instagram
+            </h2>
+            <p style="margin: 0 0 22px; color: var(--text-muted); font-size: 0.92rem;">
+              Fill this out to copy your formatted message and open @dreams_vibes_store DM.
+            </p>
+
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="contactName">Your Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  class="form-control"
+                  placeholder="e.g. Rahul Sharma"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactTopic">Topic</label>
+                <select id="contactTopic" class="form-control">
+                  <option value="Order Inquiry">Order Inquiry</option>
+                  <option value="Sizing Help">Sizing Help</option>
+                  <option value="Shipping & Tracking">Shipping & Tracking</option>
+                  <option value="Collab / Bulk Order">Collab / Bulk Order</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea
+                  id="contactMessage"
+                  class="form-control"
+                  placeholder="Tell us which hoodie & size you're interested in, or ask any question..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-accent">
+                Send Message on Instagram DM
+              </button>
+            </form>
+          </div>
+
+          <!-- Direct Channels & Quick Info -->
+          <div class="contact-method-list">
+            <div class="contact-method">
+              <h3>Instagram Direct Message</h3>
+              <p>
+                Fastest way to place an order, check stock, or get real-time
+                replies from <strong>@dreams_vibes_store</strong>.
+              </p>
+              <a
+                href="https://ig.me/m/dreams_vibes_store"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-sm"
+              >
+                Message @dreams_vibes_store
+              </a>
+            </div>
+
+            <div class="contact-method">
+              <h3>Instagram Profile</h3>
+              <p>
+                Follow <strong>@dreams_vibes_store</strong> for new hoodie drops,
+                restock alerts, and behind-the-scenes from GaribBoi.
+              </p>
+              <a
+                href="https://www.instagram.com/dreams_vibes_store/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                Visit @dreams_vibes_store
+              </a>
+            </div>
+
+            <div class="contact-method">
+              <h3>Store Hours & Shipping</h3>
+              <p style="margin-bottom: 0;">
+                DM replies: Mon–Sun, 10:00 AM – 9:00 PM IST.<br />
+                Pan-India dispatch within 24–48 hours of order confirmation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section" style="padding-top: 10px;">
+        <div class="container">
+          <div class="section-kicker">Quick Answers</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger">
+                <span>How do I place an order?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-content">
+                Pick your hoodie and size on the Home page and click “Order on IG DM”.
+                Your order text is copied automatically—just paste and send it to
+                @dreams_vibes_store on Instagram!
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span>What payment methods are accepted?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-content">
+                UPI (GPay, PhonePe, Paytm) and Cash on Delivery (where available)
+                are confirmed directly in Instagram DM before shipping.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span>How long does delivery take?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-content">
+                Orders are dispatched within 1–2 business days and usually arrive
+                in 4–7 days across India.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Dreams Vibes Store</strong> • By GaribBoi • IG:
+          <a
+            href="https://www.instagram.com/dreams_vibes_store/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: underline;"
+            >@dreams_vibes_store</a
+          >
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#hoodies">Hoodies</a>
+          <a href="contact.html">Contact Us</a>
+          <a
+            href="https://ig.me/m/dreams_vibes_store"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram DM</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shopping Bag Drawer -->
+    <div class="drawer-backdrop" id="bagDrawer" aria-hidden="true">
+      <div class="drawer" role="dialog" aria-label="Your Shopping Bag">
+        <div class="drawer-header">
+          <h2>Your Bag</h2>
+          <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close bag">
+            ✕
+          </button>
+        </div>
+        <div class="bag-items" id="bagItems"></div>
+        <div class="drawer-footer">
+          <div class="bag-total-row">
+            <span>Estimated Total</span>
+            <span id="bagTotal">₹0</span>
+          </div>
+          <button type="button" class="btn btn-accent" id="bagOrderDmBtn">
+            Send Order on Instagram DM
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

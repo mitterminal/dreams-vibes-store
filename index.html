@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dreams Vibes Store — Aesthetic Hoodies by GaribBoi</title>
+    <meta
+      name="description"
+      content="Welcome to Dreams Vibes Store by GaribBoi. Shop aesthetic hoodies & streetwear starting at ₹999. Order directly via Instagram DM @dreams_vibes_store."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      New Drop Live — Aesthetic Hoodies starting at ₹999 •
+      <a
+        href="https://ig.me/m/dreams_vibes_store"
+        target="_blank"
+        rel="noopener noreferrer"
+        >DM @dreams_vibes_store to Order</a
+      >
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">DV</span>
+          <span>Dreams Vibes Store</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="#hoodies">Hoodies</a>
+          <a href="#how-to-order">How to Order</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://ig.me/m/dreams_vibes_store"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-sm"
+          >
+            IG DM
+          </a>
+          <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+            <span>Bag</span>
+            <span class="bag-count" id="bagCount">0</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Top Welcome Hero with GaribBoi's Photo -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <span class="dot"></span>
+              <span>Curated by GaribBoi</span>
+            </div>
+            <h1 class="hero-title">
+              Welcome to Dreams Vibes Store.
+            </h1>
+            <p class="hero-subtitle">
+              Hey fam, I’m <strong>GaribBoi</strong>! Welcome to my official
+              clothing store. I handpicked these aesthetic hoodies and statement
+              jackets so you can level up your everyday fit without breaking the
+              bank.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#hoodies" class="btn btn-primary">Explore the 4 Hoodies</a>
+              <a
+                href="https://ig.me/m/dreams_vibes_store"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent"
+              >
+                Message @dreams_vibes_store
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>₹999 – ₹1,999</strong>
+                <span>Creator-friendly pricing</span>
+              </div>
+              <div class="stat-item">
+                <strong>Direct IG Order</strong>
+                <span>Fast human replies on DM</span>
+              </div>
+              <div class="stat-item">
+                <strong>S to XL</strong>
+                <span>Relaxed streetwear sizing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-card">
+              <img
+                src="assets/garibboy.jpg"
+                alt="GaribBoi welcoming visitors to Dreams Vibes Store"
+              />
+              <div class="hero-photo-badge">
+                <div>
+                  <strong>GaribBoi • Founder</strong>
+                  <span>“Wear your vibe. Stay real.”</span>
+                </div>
+                <a
+                  href="https://www.instagram.com/dreams_vibes_store/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                  style="color: #fff; border-color: rgba(255,255,255,0.35);"
+                >
+                  @dreams_vibes_store
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample of the 4 Hoodies -->
+      <section class="section" id="hoodies">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Featured Drop</div>
+              <h2 class="section-title">The 4 Signature Hoodies</h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter by price">
+              <button type="button" class="filter-pill active" data-filter="all">
+                All (4)
+              </button>
+              <button type="button" class="filter-pill" data-filter="999">
+                ₹999
+              </button>
+              <button type="button" class="filter-pill" data-filter="1499">
+                ₹1,499
+              </button>
+              <button type="button" class="filter-pill" data-filter="1999">
+                ₹1,999
+              </button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <!-- How to Order via Instagram DM -->
+      <section class="section" id="how-to-order">
+        <div class="container">
+          <div class="steps-band">
+            <div class="section-kicker" style="color: #f4a261;">Simple Checkout</div>
+            <h2 class="section-title" style="color: #fff;">
+              How to Order on Instagram
+            </h2>
+            <div class="steps-grid">
+              <div class="step-card">
+                <span class="step-num">1</span>
+                <h3>Pick Your Hoodie & Size</h3>
+                <p>
+                  Choose from our ₹999, ₹1,499, or ₹1,999 drops and select your
+                  size (S, M, L, or XL).
+                </p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Tap “Order on IG DM”</h3>
+                <p>
+                  We automatically copy your order summary so you just paste &
+                  send it to <strong>@dreams_vibes_store</strong>.
+                </p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">3</span>
+                <h3>Confirm & Ship</h3>
+                <p>
+                  Share your delivery address & pay via UPI/COD as confirmed in
+                  DM. Tracking details are sent straight to you.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra Store Features -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Store Promise</div>
+              <h2 class="section-title">Why Shop Dreams Vibes Store</h2>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Need help? Contact Us</a>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">✦</div>
+              <h3>Handpicked Aesthetic</h3>
+              <p>
+                Every hoodie & jacket is personally selected by GaribBoi for
+                bold graphics, cozy fleece, and standout street style.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h3>Instant DM & Bag Builder</h3>
+              <p>
+                Add multiple pieces to your bag and send one clean order message
+                to Instagram DM in a single tap.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💬</div>
+              <h3>Direct Instagram Support</h3>
+              <p>
+                Questions about sizing, bulk orders, or delivery? Reach us
+                directly on Instagram DM @dreams_vibes_store.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Dreams Vibes Store</strong> • By GaribBoi • IG:
+          <a
+            href="https://www.instagram.com/dreams_vibes_store/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: underline;"
+            >@dreams_vibes_store</a
+          >
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="#hoodies">Hoodies</a>
+          <a href="contact.html">Contact Us</a>
+          <a
+            href="https://ig.me/m/dreams_vibes_store"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram DM</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shopping Bag Drawer -->
+    <div class="drawer-backdrop" id="bagDrawer" aria-hidden="true">
+      <div class="drawer" role="dialog" aria-label="Your Shopping Bag">
+        <div class="drawer-header">
+          <h2>Your Bag</h2>
+          <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close bag">
+            ✕
+          </button>
+        </div>
+        <div class="bag-items" id="bagItems"></div>
+        <div class="drawer-footer">
+          <div class="bag-total-row">
+            <span>Estimated Total</span>
+            <span id="bagTotal">₹0</span>
+          </div>
+          <button type="button" class="btn btn-accent" id="bagOrderDmBtn">
+            Send Order on Instagram DM
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="modal-backdrop" id="sizeGuideModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-label="Hoodie Size Guide">
+        <div class="drawer-header" style="border:none; padding-bottom: 8px;">
+          <h2>Hoodie Size Guide</h2>
+          <button type="button" class="icon-close" id="closeSizeGuideBtn" aria-label="Close size guide">
+            ✕
+          </button>
+        </div>
+        <p style="margin:0; color: var(--text-muted); font-size:0.9rem;">
+          Measurements in inches (relaxed streetwear fit). Size up for an
+          oversized look.
+        </p>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest</th>
+              <th>Length</th>
+              <th>Shoulder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>S</strong></td>
+              <td>40"</td>
+              <td>26.5"</td>
+              <td>19.5"</td>
+            </tr>
+            <tr>
+              <td><strong>M</strong></td>
+              <td>42"</td>
+              <td>27.5"</td>
+              <td>20.5"</td>
+            </tr>
+            <tr>
+              <td><strong>L</strong></td>
+              <td>44"</td>
+              <td>28.5"</td>
+              <td>21.5"</td>
+            </tr>
+            <tr>
+              <td><strong>XL</strong></td>
+              <td>46"</td>
+              <td>29.5"</td>
+              <td>22.5"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
